@@ -1,11 +1,19 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref, computed } from "vue";
+
+const firstName = ref("");
+const lastName = ref("");
+
+const fullName = computed(() => {
+  return `${firstName.value} ${lastName.value}`;
+});
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <p>Computed FullName :{{ fullName }}</p>
+
+  <input v-model="firstName" placeholder="first Name" />
+  <input v-model="lastName" placeholder="Last Name" />
 </template>
 
 <style scoped></style>
